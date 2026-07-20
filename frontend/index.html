@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StyleAI &mdash; Clothing Price Comparator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="site-header">
+      <div class="logo">
+        <span class="logo-mark" aria-hidden="true">👕</span>
+        <span class="logo-text">StyleAI <small>Price Comparator</small></span>
+      </div>
+      <div class="wishlist-indicator" id="wishlist-indicator">
+        <span class="wishlist-heart" aria-hidden="true">&#9829;</span>
+        <span id="wishlist-count-label">My Saved Items (0)</span>
+      </div>
+    </header>
+
+    <section class="search-hero">
+      <form id="search-form" class="search-form">
+        <div class="field field-search">
+          <label for="search-input">Search products</label>
+          <input
+            type="search"
+            id="search-input"
+            name="q"
+            placeholder="Search by name or brand&hellip;"
+            autocomplete="off"
+            required
+          />
+        </div>
+
+        <div class="field field-brand">
+          <label for="brand-select">Brand</label>
+          <select id="brand-select" name="brand">
+            <option value="">All Brands</option>
+            <option value="Everlane">Everlane</option>
+            <option value="Levi's">Levi's</option>
+            <option value="Uniqlo">Uniqlo</option>
+            <option value="Zara">Zara</option>
+            <option value="Dr. Martens">Dr. Martens</option>
+          </select>
+        </div>
+
+        <div class="field field-price">
+          <label for="price-range">Max Price: <span id="price-range-value">$200</span></label>
+          <input type="range" id="price-range" name="maxPrice" min="0" max="200" step="5" value="200" />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Search</button>
+      </form>
+    </section>
+
+    <main>
+      <section id="catalog-grid" class="catalog-grid" aria-live="polite">
+        <p class="catalog-placeholder">Search for a product above to see results.</p>
+      </section>
+    </main>
+
+    <div id="detail-modal" class="modal-overlay" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-product-name">
+        <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close">&times;</button>
+
+        <div class="modal-header">
+          <span class="brand-badge" id="modal-brand-badge"></span>
+          <h2 id="modal-product-name"></h2>
+          <p id="modal-product-description"></p>
+        </div>
+
+        <table class="price-matrix">
+          <thead>
+            <tr>
+              <th>Store</th>
+              <th>Price</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="price-matrix-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

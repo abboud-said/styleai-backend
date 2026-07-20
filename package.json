@@ -1,0 +1,16 @@
+{
+  "name": "styleai-backend",
+  "version": "1.0.0",
+  "description": "Backend API for the StyleAI clothing price comparator",
+  "main": "backend/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "seed": "node backend/seed.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "sqlite": "^5.1.1",
+    "sqlite3": "^5.1.7"
+  }
+}
