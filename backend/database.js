@@ -6,13 +6,21 @@ const DB_PATH = path.join(__dirname, 'tracker.db');
 
 let dbInstance = null;
 
+// Vercel's deployment filesystem is read-only outside /tmp, so the bundled
+// tracker.db can only be opened read-only there. Locally (and during seeding)
+// it's opened read-write as usual.
+const openMode = process.env.VERCEL ? sqlite3.OPEN_READONLY : undefined;
+
 async function getDb() {
   if (!dbInstance) {
     dbInstance = await open({
       filename: DB_PATH,
       driver: sqlite3.Database,
+      mode: openMode,
     });
-    await dbInstance.exec('PRAGMA foreign_keys = ON;');
+    if (!openMode) {
+      await dbInstance.exec('PRAGMA foreign_keys = ON;');
+    }
   }
   return dbInstance;
 }

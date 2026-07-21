@@ -1,4 +1,4 @@
 node_modules/
-backend/tracker.db
 .DS_Store
 *.log
+.vercel

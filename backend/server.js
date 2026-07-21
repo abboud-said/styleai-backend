@@ -1,3 +1,4 @@
+const path = require('path');
 const express = require('express');
 const cors = require('cors');
 const db = require('./database');
@@ -7,6 +8,7 @@ const PORT = process.env.PORT || 5000;
 
 app.use(cors());
 app.use(express.json());
+app.use(express.static(path.join(__dirname, '../frontend')));
 
 // GET /api/search?q=tee
 // Keyword search across product name and brand.
@@ -70,6 +72,13 @@ app.get('/api/products/:id/listings', async (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`StyleAI backend listening on http://localhost:${PORT}`);
-});
+module.exports = app;
+
+// Only bind to a port when run directly (`node backend/server.js`).
+// On Vercel, api/index.js requires this module and the platform invokes
+// the exported app per-request instead.
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`StyleAI backend listening on http://localhost:${PORT}`);
+  });
+}
